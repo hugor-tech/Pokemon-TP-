@@ -5,7 +5,7 @@ import api from '../services/api'
 function PokeDetails() {
   const { id } = useParams()
   const numericId = parseInt(id, 10)
-  
+
   const [pokemon, setPokemon] = useState(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -13,7 +13,7 @@ function PokeDetails() {
   useEffect(() => {
     setLoading(true)
     setError(null)
-    
+
     api.get(`/pokemon/${numericId}`)
       .then((res) => {
         setPokemon(res.data)
@@ -26,48 +26,54 @@ function PokeDetails() {
   }, [numericId])
 
   if (loading) return <p>Chargement...</p>
-  if (error) return <p style={{ color: 'red' }}>{error}</p>
+  if (error) return <p className="error-text">{error}</p>
   if (!pokemon) return null
 
-  // Calcul des IDs pour les boutons Précédent / Suivant (bloqué à 1 pour le minimum)
   const prevId = numericId > 1 ? numericId - 1 : null
-  const nextId = numericId + 1
+  const nextId = numericId < 1025 ? numericId + 1 : null
 
   return (
-    <div>
-      {/* Navigation Précédent / Suivant */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '1rem' }}>
+    <div className="details-container">
+      <div className="details-nav">
         {prevId ? (
-          <Link to={`/poke/${prevId}`}>◄ Précédent (# {prevId})</Link>
+          <Link to={`/poke/${prevId}`} className="detail-btn">
+            ◄ Précédent (# {prevId})
+          </Link>
         ) : <span />}
-        
-        <Link to="/">Retour à l'accueil</Link>
-        
-        <Link to={`/poke/${nextId}`}>Suivant (# {nextId}) ►</Link>
+
+        <Link to="/" className="detail-btn">
+          Retour à l'accueil
+        </Link>
+
+        {nextId ? (
+          <Link to={`/poke/${nextId}`} className="detail-btn">
+            Suivant (# {nextId}) ►
+          </Link>
+        ) : <span />}
       </div>
 
-      <h1 style={{ textTransform: 'capitalize' }}>{pokemon.name} (# {pokemon.id})</h1>
-      <img src={pokemon.sprites?.front_default} alt={pokemon.name} style={{ width: 150 }} />
-      
-      <p><strong>Poids :</strong> {pokemon.weight}</p>
-      <p><strong>Taille :</strong> {pokemon.height}</p>
-      <p><strong>Types :</strong> {pokemon.types.map(t => t.type.name).join(', ')}</p>
+      <h1 className="capitalize-title">{pokemon.name} (# {pokemon.id})</h1>
+      <img src={pokemon.sprites?.front_default} alt={pokemon.name} className="details-sprite" />
 
-      {/* Affichage des Stats */}
+      <div className="details-meta">
+        <p><strong>Poids :</strong> {pokemon.weight}</p>
+        <p><strong>Taille :</strong> {pokemon.height}</p>
+        <p><strong>Types :</strong> {pokemon.types.map((t) => t.type.name).join(', ')}</p>
+      </div>
+
       <h2>Statistiques</h2>
-      <ul>
+      <ul className="details-list">
         {pokemon.stats.map((s) => (
-          <li key={s.stat.name} style={{ textTransform: 'capitalize' }}>
+          <li key={s.stat.name} className="capitalize-item">
             {s.stat.name} : <strong>{s.base_stat}</strong>
           </li>
         ))}
       </ul>
 
-      {/* Affichage du Moveset (limité aux 10 premiers pour ne pas surcharger la page) */}
       <h2>Capacités (Moveset)</h2>
-      <ul>
+      <ul className="details-list">
         {pokemon.moves.slice(0, 10).map((m) => (
-          <li key={m.move.name} style={{ textTransform: 'capitalize' }}>
+          <li key={m.move.name} className="capitalize-item">
             {m.move.name}
           </li>
         ))}
