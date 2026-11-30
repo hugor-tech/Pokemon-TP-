@@ -27,23 +27,61 @@
   outline-offset: 2px;
 }
 
+.poke-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
 .poke-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   border: 1px solid #32384a;
   background-color: #1a1d26;
-  padding: 1rem;
+  padding: 0.75rem;
   border-radius: 10px;
   text-align: center;
 }
 
 .poke-card-img {
-  width: 96px;
-  height: 96px;
+  width: 72px;
+  height: 72px;
   image-rendering: pixelated;
 }
 
 .poke-card-title {
-  margin: 0.5rem 0 0.25rem;
+  margin: 0.35rem 0 0.5rem;
+  font-size: 1rem;
   text-transform: capitalize;
+}
+
+.card-btn {
+  margin-top: 0;
+  padding: 0.4rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #f8fafc;
+  background-color: #252a38;
+  border: 1px solid #3b4256;
+  border-radius: 7px;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.card-btn:hover {
+  background-color: #ef5350;
+  border-color: #ef5350;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.card-btn:focus-visible {
+  outline: 2px solid #ef5350;
+  outline-offset: 2px;
 }
 
 .details-container {
@@ -88,4 +126,10 @@
 .capitalize-item {
   text-transform: capitalize;
   padding: 0.25rem 0;
+}
+
+@media (max-width: 700px) {
+  .poke-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
