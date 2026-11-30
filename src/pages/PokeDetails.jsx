@@ -1,9 +1,10 @@
 import { useState, useEffect } from 'react'
-import { useParams, Link } from 'react-router-dom'
+import { useParams, useNavigate } from 'react-router-dom'
 import api from '../services/api'
 
 function PokeDetails() {
   const { id } = useParams()
+  const navigate = useNavigate()
   const numericId = parseInt(id, 10)
 
   const [pokemon, setPokemon] = useState(null)
@@ -36,19 +37,31 @@ function PokeDetails() {
     <div className="details-container">
       <div className="details-nav">
         {prevId ? (
-          <Link to={`/poke/${prevId}`} className="detail-btn">
+          <button
+            type="button"
+            className="detail-btn"
+            onClick={() => navigate(`/poke/${prevId}`)}
+          >
             ◄ Précédent (# {prevId})
-          </Link>
+          </button>
         ) : <span />}
 
-        <Link to="/" className="detail-btn">
+        <button
+          type="button"
+          className="detail-btn"
+          onClick={() => navigate('/')}
+        >
           Retour à l'accueil
-        </Link>
+        </button>
 
         {nextId ? (
-          <Link to={`/poke/${nextId}`} className="detail-btn">
+          <button
+            type="button"
+            className="detail-btn"
+            onClick={() => navigate(`/poke/${nextId}`)}
+          >
             Suivant (# {nextId}) ►
-          </Link>
+          </button>
         ) : <span />}
       </div>
 
