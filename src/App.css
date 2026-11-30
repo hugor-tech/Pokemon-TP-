@@ -3,6 +3,7 @@
   align-items: center;
   justify-content: center;
   padding: 0.55rem 1.1rem;
+  font-family: inherit;
   font-size: 0.9rem;
   font-weight: 600;
   color: #f8fafc;
@@ -37,6 +38,7 @@
 .poke-card-img {
   width: 96px;
   height: 96px;
+  image-rendering: pixelated;
 }
 
 .poke-card-title {
@@ -70,6 +72,7 @@
   height: 150px;
   margin: 0 auto 1rem;
   display: block;
+  image-rendering: pixelated;
 }
 
 .details-meta {
