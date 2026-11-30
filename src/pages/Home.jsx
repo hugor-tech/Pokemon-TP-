@@ -6,7 +6,7 @@ import Pagination from '../components/Pagination'
 const LIMIT = 6
 
 function Home() {
-  const [allPokemons, setAllPokemons] = useState([]) // Liste complète légère (nom + url)
+  const [allPokemons, setAllPokemons] = useState([])
   const [page, setPage] = useState(1)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState(null)
@@ -50,23 +50,16 @@ function Home() {
   }
 
   return (
-    <div>
+    <div className="home-container">
       <h1>Pokédex</h1>
-      <div style={{ marginBottom: '20px' }}>
+      <div className="search-box">
         <input
           type="text"
           list="pokemon-suggestions"
           placeholder="Rechercher un Pokémon..."
           value={searchTerm}
           onChange={handleSearchChange}
-          style={{
-            padding: '8px 12px',
-            fontSize: '16px',
-            width: '100%',
-            maxWidth: '300px',
-            borderRadius: '4px',
-            border: '1px solid #ccc'
-          }}
+          className="search-input"
         />
         {searchTerm.trim().length > 0 && (
           <datalist id="pokemon-suggestions">
@@ -78,12 +71,12 @@ function Home() {
       </div>
 
       {loading && <p>Chargement...</p>}
-      {error && <p style={{ color: 'red' }}>{error}</p>}
+      {error && <p className="error-text">{error}</p>}
       {!loading && !error && paginatedPokemons.length === 0 && (
         <p>Aucun Pokémon trouvé pour « {searchTerm} ».</p>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 15 }}>
+      <div className="poke-grid">
         {paginatedPokemons.map((pokemon) => (
           <PokeCard key={pokemon.name} pokemon={pokemon} />
         ))}

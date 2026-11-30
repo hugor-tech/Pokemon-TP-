@@ -6,9 +6,9 @@ import './App.css'
 function App() {
   return (
     <>
-      <nav style={{ padding: '1rem', display: 'flex', gap: '1rem' }}>
-        <Link to="/">Home</Link>
-        <Link to="/poke/:id">pokemon ID</Link>
+      <nav className="nav-bar">
+        <Link to="/" className="nav-link">Home</Link>
+        <Link to="/poke/1" className="nav-link">pokemon ID</Link>
       </nav>
 
       <Routes>
