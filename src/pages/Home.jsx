@@ -3,7 +3,7 @@ import api from '../services/api'
 import PokeCard from '../components/PokeCard'
 import Pagination from '../components/Pagination'
 
-const LIMIT = 6
+const LIMIT = 12
 
 function Home() {
   const [allPokemons, setAllPokemons] = useState([])
