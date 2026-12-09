@@ -1,3 +1,39 @@
+.nav-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px 0;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #f8fafc;
+  background-color: #1a1d26;
+  border: 1px solid #3b4256;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+
+.nav-btn:hover {
+  background-color: #ef5350;
+  border-color: #ef5350;
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.nav-btn:focus-visible {
+  outline: 2px solid #ef5350;
+  outline-offset: 2px;
+}
+
 .home-container {
   max-width: 1320px;
   width: 100%;
