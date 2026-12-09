@@ -1,12 +1,24 @@
 function Pagination({ page, onPrev, onNext, disablePrev, disableNext }) {
   return (
-    <div style={{ marginTop: '20px', display: 'flex', gap: '15px', justifyContent: 'center', alignItems: 'center' }}>
-      <button onClick={onPrev} disabled={disablePrev} style={{ padding: '8px 16px', cursor: disablePrev ? 'not-allowed' : 'pointer' }}>
-        Précédent
+    <div className="pagination">
+      <button
+        type="button"
+        className="page-btn"
+        onClick={onPrev}
+        disabled={disablePrev}
+      >
+        ◄ Précédent
       </button>
-      <span>Page {page}</span>
-      <button onClick={onNext} disabled={disableNext} style={{ padding: '8px 16px', cursor: disableNext ? 'not-allowed' : 'pointer' }}>
-        Suivant
+
+      <span className="page-info">Page {page}</span>
+
+      <button
+        type="button"
+        className="page-btn"
+        onClick={onNext}
+        disabled={disableNext}
+      >
+        Suivant ►
       </button>
     </div>
   )
