@@ -9,10 +9,10 @@ function App() {
   return (
     <>
       <nav className="nav-bar">
-        <button type="button" className="nav-link" onClick={() => navigate('/')}>
+        <button type="button" className="nav-btn" onClick={() => navigate('/')}>
           Home
         </button>
-        <button type="button" className="nav-link" onClick={() => navigate('/poke/1')}>
+        <button type="button" className="nav-btn" onClick={() => navigate('/poke/1')}>
           pokemon ID
         </button>
       </nav>
