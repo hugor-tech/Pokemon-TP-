@@ -1,16 +1,24 @@
-# React + Vite
+# Pokédex / Site Pokémon
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application web développée avec **React** et **Vite** permettant d'explorer des Pokémon, de naviguer entre les pages (pagination) et de consulter leurs informations.
 
-Currently, two official plugins are available:
+## Fonctionnalités
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Affichage et navigation entre les Pokémon avec pagination
+- Recherche / filtrage *(à adapter selon ton code)*
+- Fiche détaillée par Pokémon *(à adapter selon ton code)*
+- Interface responsive
 
-## React Compiler
+## Stack technique
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Frontend :** React, Vite
+- **Qualité de code :** ESLint (`eslint.config.js`)
+- **CI / CD :** GitHub Actions (`.github/workflows`)
+- **Données :** PokéAPI *(ou autre source / données locales à préciser)*
 
-## Expanding the ESLint configuration
+## Installation et lancement en local
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1. Cloner le dépôt :
+   ```bash
+   git clone [URL_DU_DEPOT]
+   cd [NOM_DU_DOSSIER]
